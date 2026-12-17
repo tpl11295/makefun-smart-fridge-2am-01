@@ -22,6 +22,9 @@ const line = "Fourth opening, 2:11 AM: he ate the last slice of birthday cake ov
 if (line.length < 1 || line.length > 180 || line.includes("\n")) {
   throw new Error(`entry must be 1-180 chars on one line, got ${line.length}`);
 }
+if (!line.endsWith(".")) {
+  throw new Error("entry must be one complete sentence ending in a period");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
